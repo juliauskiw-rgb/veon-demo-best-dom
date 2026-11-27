@@ -1,0 +1,63 @@
+/* Hallmark · shape: top-heavy hero, proportional works row, switcher, dark contract field, formula, contacts · genre: modern-minimal · theme: custom · job: hire · idea: "Дім, який можна виміряти" · vibe: "бетон, графіт, червона мітка, реальні метри"
+ * paper: #F4F5F4 · accent: #DC2626 · display: Geologica · body: Onest · hero: H1 на всю ширину над фото збудованого будинку з плашкою «130 м²» · nav: light sticky bar, 5 anchors + phone + Telegram; mobile icons + burger + bottom bar · footer: light, 4 groups · imagery: client photos · signature: built houses sized by their real square metres with a red measure line
+ * axes: light/geometric-sans/chromatic-red · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P (palette is the brand red on neutral greys), the graphite #terms field and concrete #price field change density so red stays a signal */
+/* Hallmark · waive 39b · button.svc__btn 96px at 1440 · concept §5 #services: the four directions are a display-size tab list (h2 scale), not marketing CTAs; hit area only grows */
+/* Hallmark · finish 11 · hover scale 1.03 on built-house photos is effect 4 of the approved concept (pointer: fine only, off under reduced motion) */
+/* Hallmark · finish 42 · footer of 4 groups is R-112 from the audit, named in the stamp */
+/* Client design tokens: from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* colour */
+  --color-bg: #F4F5F4;
+  --color-text: #1B1E21;
+  --color-surface: #DFE2E1;
+  --color-muted: #565D62;
+  --color-accent: #DC2626;
+  --color-accent-ink: #B91C1C;
+  --color-edge: #7A8186;
+  --color-on-accent: #FFF7F6;
+  --color-dark: #1B1E21;
+  --color-on-dark: #F4F5F4;
+  --color-on-dark-muted: #A9B0B4;
+  --color-scrim: rgb(27 30 33 / 0.06);
+  --color-focus: #B91C1C;
+
+  /* type */
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, sans-serif;
+  --fs-display: clamp(2.125rem, 0.964rem + 4.762vw, 4.75rem);
+  --fs-h2: clamp(1.75rem, 1.193rem + 2.286vw, 3.25rem);
+  --fs-h3: clamp(1.375rem, 1.236rem + 0.571vw, 1.75rem);
+  --fs-lead: clamp(1.125rem, 1.078rem + 0.19vw, 1.25rem);
+  --fs-body: clamp(1rem, 0.977rem + 0.095vw, 1.0625rem);
+  --fs-small: 0.875rem;
+  --fs-figure: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+
+  /* space: 8-step rhythm */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2.5rem;
+  --s-5: 4rem;
+  --s-6: 6rem;
+  --s-7: 9rem;
+  --section: clamp(3rem, 0.771rem + 9.143vw, 9rem);
+  --gutter: clamp(1rem, 0.857rem + 0.571vw, 1.5rem);
+  --space: clamp(1.25rem, 0.25rem + 4vw, 5rem);
+  --container: 1280px;
+  --header-h: 64px;
+  --tap: 48px;
+  --btn-h: 52px;
+
+  /* shape */
+  --radius: 4px;
+  --line: 1.5px;
+  --measure: 3px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 120ms;
+  --dur-ui: 220ms;
+  --dur-measure: 700ms;
+}

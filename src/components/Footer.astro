@@ -1,0 +1,51 @@
+---
+import logo from "../assets/img/logo-bestdom.svg";
+import FutureLink from "./FutureLink.astro";
+import { contacts, socials } from "../data/client";
+const note = "Розділ у розробці";
+const groups = [
+  { title: "Будівництво", items: ["Будинок під ключ", "Фундамент", "Окремі роботи", "Проєктування"] },
+  { title: "Проєкти", items: ["Каталог проєктів", "Збудовані будинки", "Ціни і калькулятор"] },
+  { title: "Компанія", items: ["Про компанію", "Етапи будівництва", "Відгуки", "Блог", "Вакансії", "Партнери"] },
+];
+---
+<footer class="site-footer" data-rec="R-112">
+  <div class="container">
+    <div class="site-footer__top">
+      <a class="site-footer__logo" href="#top" aria-label="BestDom — на початок сторінки">
+        <img src={logo.src} width="120" height="32" alt="BestDom" />
+      </a>
+      <ul class="site-footer__social" role="list" aria-label="Соцмережі BestDom">
+        {socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}
+      </ul>
+    </div>
+    <div class="site-footer__groups">
+      {groups.map((g) => (
+        <details class="foot-group" open data-footgroup>
+          <summary class="foot-group__title">{g.title}</summary>
+          <ul role="list">
+            {g.items.map((it) => <li><FutureLink note={note} class="future future--foot">{it}</FutureLink></li>)}
+          </ul>
+        </details>
+      ))}
+      <details class="foot-group" open data-footgroup>
+        <summary class="foot-group__title">Контакти</summary>
+        <ul role="list">
+          <li><a href={`tel:${contacts.phone}`}>{contacts.phoneText}</a></li>
+          <li><span class="foot-group__muted">Відділ постачання:</span> <span class="nowrap">{contacts.supplyPhoneText}</span></li>
+          <li><a href={contacts.telegram} target="_blank" rel="noopener">Telegram {contacts.telegramHandle}</a></li>
+          <li><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
+          <li class="foot-group__muted">{contacts.address}</li>
+        </ul>
+      </details>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© {contacts.legalName}</p>
+      <ul role="list" class="site-footer__legal">
+        <li><FutureLink note={note} class="future future--foot">Політика конфіденційності</FutureLink></li>
+        <li><FutureLink note={note} class="future future--foot">Публічна оферта</FutureLink></li>
+        <li><FutureLink note={note} class="future future--foot">Русская версия</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+</footer>

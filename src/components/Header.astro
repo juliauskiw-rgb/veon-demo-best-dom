@@ -1,0 +1,57 @@
+---
+import logo from "../assets/img/logo-bestdom.svg";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts } from "../data/client";
+const nav = [
+  { href: "#works", label: "Збудовані" },
+  { href: "#projects", label: "Проєкти" },
+  { href: "#services", label: "Що будуємо" },
+  { href: "#terms", label: "Умови" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="site-header" data-header data-rec="R-203">
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href="#top" aria-label="BestDom — на початок сторінки">
+      <img src={logo.src} width="132" height="35" alt="BestDom" />
+    </a>
+
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="site-header__phone" href={`tel:${contacts.phone}`}>{contacts.phoneText}</a>
+      <a class="btn btn--secondary btn--sm site-header__tg" href={contacts.telegram} target="_blank" rel="noopener">
+        <Icon name="telegram" size={20} />Telegram
+      </a>
+    </div>
+
+    <div class="site-header__mobile">
+      <a class="icon-btn" href={`tel:${contacts.phone}`} aria-label={`Подзвонити ${contacts.phoneText}`}><Icon name="phone" /></a>
+      <a class="icon-btn" href={contacts.telegram} target="_blank" rel="noopener" aria-label="Написати в Telegram"><Icon name="telegram" /></a>
+      <details class="menu" data-menu>
+        <summary class="icon-btn" aria-label="Меню">
+          <Icon name="menu" class="menu__open" /><Icon name="close" class="menu__close" />
+        </summary>
+        <div class="menu__panel">
+          <nav aria-label="Розділи сторінки (меню)">
+            <ul class="menu__list">
+              {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            </ul>
+          </nav>
+          <div class="menu__contacts">
+            <a class="btn btn--primary btn--block" href={`tel:${contacts.phone}`}><Icon name="phone" size={20} />{contacts.phoneText}</a>
+            <a class="btn btn--secondary btn--block" href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" size={20} />Написати в Telegram</a>
+            <a class="menu__mail" href={`mailto:${contacts.email}`}>{contacts.email}</a>
+            <p class="menu__hours">{contacts.hoursLong}</p>
+            <FutureLink note="Розділ у розробці" class="menu__lang">Русская версия</FutureLink>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

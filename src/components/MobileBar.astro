@@ -1,0 +1,9 @@
+---
+// The only floating element on phones (R-111): call + Telegram, shown after the first screen.
+import Icon from "./Icon.astro";
+import { contacts } from "../data/client";
+---
+<div class="mobilebar" data-mobilebar data-rec="R-111">
+  <a class="btn btn--primary" href={`tel:${contacts.phone}`}><Icon name="phone" size={20} />Подзвонити</a>
+  <a class="btn btn--secondary" href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" size={20} />Telegram</a>
+</div>

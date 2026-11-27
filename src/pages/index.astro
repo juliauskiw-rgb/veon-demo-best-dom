@@ -1,0 +1,368 @@
+---
+import { Picture, getImage } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Icon from "../components/Icon.astro";
+import { contacts, socials, works, maxArea, projects } from "../data/client";
+import heroImg from "../assets/img/horenychi-130-hero.jpg";
+import ytPoster from "../assets/img/youtube-ecfDe2zXvjw.jpg";
+
+const title = "Будівництво будинків під ключ у Києві та області — BestDom";
+const description = "Будуємо приватні будинки під ключ у Києві та області: від 4 місяців, фіксована ціна до початку робіт, поетапна оплата. Безкоштовний кошторис.";
+
+// Hero preload (R-202): the same AVIF srcset that <Picture> renders.
+const heroWidths = [480, 768, 1080, 1280];
+const heroSizes = "100vw";
+const heroAvif = await Promise.all(heroWidths.map((w) => getImage({ src: heroImg, width: w, format: "avif" })));
+const heroSrcset = heroAvif.map((img, i) => `${img.src} ${heroWidths[i]}w`).join(", ");
+
+const youtubeUrl = "https://www.youtube.com/channel/UCNZHHw3Co8b_wu6U2bjEWfg/videos"; // C-042, канал із client.json
+
+const services = [
+  {
+    id: "turnkey",
+    title: "Будинок під ключ",
+    text: "Приватний будинок під ключ у Києві та області. Матеріал стін — на ваш вибір.",
+    list: ["Газоблок", "Цегла", "Керамічний блок", "Піноблок", "Скатний дах, композитна черепиця"],
+    future: "Будівництво під ключ",
+  },
+  {
+    id: "design",
+    title: "Проєктування",
+    text: "Типові проєкти з власного каталогу з підбором за площею і кількістю спалень або індивідуальний проєкт.",
+    list: ["Каталог типових проєктів T-xxx", "Площа: до 100, 100–150, 150–200, понад 200 м²", "Індивідуальне проєктування"],
+    future: "Проєктування",
+  },
+  {
+    id: "foundation",
+    title: "Фундамент",
+    text: "Фундамент під ключ як окрема робота.",
+    list: ["Пальово-ростверковий", "Плитний"],
+    future: "Фундамент під ключ",
+  },
+  {
+    id: "works",
+    title: "Окремі роботи",
+    text: "Коли потрібен не весь будинок, а окремий етап або інший тип об'єкта.",
+    list: ["Будинок під оздоблення", "Таунхауси", "Дачні будинки", "Комерційна нерухомість", "Скатний дах і композитна черепиця", "Кладка облицювальної цегли"],
+    future: "Окремі роботи",
+  },
+];
+
+const terms = [
+  "Фіксована ціна до початку робіт",
+  "Поетапна оплата",
+  "Строк будівництва — від 4 місяців",
+  "Технагляд і відеофіксація робіт",
+  "Особистий менеджер",
+  "Фото- і відеозвіти",
+];
+
+// R-010: LocalBusiness / Organization markup, no rating (I-115).
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "BestDom",
+  legalName: contacts.legalName,
+  description,
+  telephone: contacts.phone,
+  email: contacts.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Грушева, 43, КМ «Крістал Форест»",
+    addressLocality: "с. Ходосівка",
+    addressRegion: "Київська обл.",
+    addressCountry: "UA",
+  },
+  areaServed: "Київ та Київська область",
+  openingHoursSpecification: [{
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "10:00",
+    closes: "20:00",
+  }],
+  founder: { "@type": "Person", name: "Салмін Олег Олександрович" },
+  sameAs: socials.map((s) => s.url),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/avif" imagesrcset={heroSrcset} imagesizes={heroSizes} fetchpriority="high" data-rec="R-202" />
+    <script type="application/ld+json" data-rec="R-010" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <Header slot="header" />
+
+  <!-- 1. Перший екран -->
+  <Section id="top" class="hero" rec="R-111,R-113">
+    <div class="container hero__head">
+      <h1 class="hero__title" data-rec="R-015">Будівництво будинків під ключ у Києві та області</h1>
+      <div class="hero__row">
+        <div class="hero__offer">
+          <p class="hero__lead">Від 4 місяців. Фіксована ціна до початку робіт. Поетапна оплата.</p>
+          <div class="hero__actions" data-rec="R-111">
+            <a class="btn btn--primary" href={`tel:${contacts.phone}`}><Icon name="phone" size={20} />Отримати безкоштовний кошторис</a>
+            <a class="btn btn--secondary" href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" size={20} />Написати в Telegram</a>
+          </div>
+        </div>
+        <div class="hero__contact">
+          <a class="hero__phone" href={`tel:${contacts.phone}`}>{contacts.phoneText}</a>
+          <span class="hero__hours">{contacts.hoursShort}, неділя — вихідний</span>
+        </div>
+      </div>
+    </div>
+    <figure class="hero__media" data-rec="R-202,R-002,R-108">
+      <Picture
+        src={heroImg}
+        formats={["avif", "webp"]}
+        widths={heroWidths}
+        sizes={heroSizes}
+        alt="Збудований одноповерховий будинок 130 м² у с. Гореничі: панорамні вікна, газон і молоді дерева"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="hero__img"
+      />
+      <figcaption class="hero__cap">
+        <span class="plate">
+          <span class="plate__num">130&nbsp;м²</span>
+          <span class="plate__text">с. Гореничі, збудовано</span>
+        </span>
+      </figcaption>
+    </figure>
+  </Section>
+
+  <!-- 2. Збудовані будинки -->
+  <Section id="works" class="works section" rec="R-108,R-109">
+    <div class="container">
+      <div class="section-head">
+        <h2>Збудовано в Гореничах: від 120 до&nbsp;260&nbsp;м²</h2>
+        <p class="section-head__text">Реальні будинки, які ми звели в с. Гореничі Київської області. Довжина червоної лінії під кожним будинком відповідає його площі.</p>
+      </div>
+      <ul class="works__row" role="list">
+        {works.map((w, i) => (
+          <li class="work" style={`--area:${w.area}; --ratio:${(w.area / maxArea).toFixed(3)}`}>
+            <div class="work__media">
+              <Picture src={w.img} formats={["avif", "webp"]} widths={[400, 640, 960]} sizes="(min-width: 1024px) 30vw, 100vw" alt={w.alt} loading="lazy" decoding="async" class="work__img" />
+            </div>
+            <span class="measure" data-reveal style={`--reveal-delay:${i * 60}ms`} aria-hidden="true"></span>
+            <h3 class="work__area">{w.area}&nbsp;м²</h3>
+            <p class="work__meta">{w.village}, збудовано</p>
+          </li>
+        ))}
+      </ul>
+
+      <div class="works__more">
+        <p class="works__stages">У с. Новосілки та с. Бобриця зараз ідуть етапи: фундамент і кладка стін.</p>
+        <FutureLink note="Розділ у розробці" class="future future--line">Усі об'єкти</FutureLink>
+      </div>
+
+      <a class="video" href={youtubeUrl} target="_blank" rel="noopener" data-rec="R-201">
+        <span class="video__media">
+          <Picture src={ytPoster} formats={["avif", "webp"]} widths={[400, 640]} sizes="(min-width: 900px) 34rem, 100vw" alt="" loading="lazy" decoding="async" class="video__img" />
+          <span class="video__play"><Icon name="play" size={26} /></span>
+        </span>
+        <span class="video__text">
+          <span class="video__title">Відео об'єктів на YouTube-каналі BestDom (96,3 тис. підписників)</span>
+          <span class="video__note">На обкладинці — огляд будинку 136 м², найпопулярніше відео каналу у 2026 році. Відкривається на YouTube.</span>
+        </span>
+      </a>
+    </div>
+  </Section>
+
+  <!-- 3. Проєкти -->
+  <Section id="projects" class="projects section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Оберіть проєкт за площею</h2>
+        <p class="section-head__text">Готові проєкти з нашого каталогу. Площу показано на тій самій шкалі, що й збудовані будинки вище.</p>
+      </div>
+      <ul class="projects__grid" role="list">
+        {projects.map((p) => (
+          <li class="project">
+            <div class="project__media">
+              <Picture src={p.img} formats={["avif", "webp"]} widths={[400, 640, 848]} sizes="(min-width: 1024px) 400px, (min-width: 700px) 50vw, 100vw" alt={p.alt} loading="lazy" decoding="async" class="project__img" />
+              <span class="project__tag">візуалізація</span>
+            </div>
+            <div class="project__body">
+              <h3 class="project__code">{p.code}</h3>
+              <p class="project__area"><span class="project__area-num">{p.area}</span>&nbsp;м² загальна площа</p>
+              <span class="measure measure--static" style={`--ratio:${(p.areaNum / maxArea).toFixed(3)}`} aria-hidden="true"></span>
+              <dl class="project__specs">
+                <div><dt>Поверхів</dt><dd>{p.floors}</dd></div>
+                <div><dt>Спалень</dt><dd>{p.bedrooms}</dd></div>
+                <div><dt>Санвузлів</dt><dd>{p.baths}</dd></div>
+              </dl>
+              <p class="project__extra">{p.extra}</p>
+              <a class="btn btn--secondary btn--block" href={contacts.telegram} target="_blank" rel="noopener" data-rec="R-108">
+                <Icon name="telegram" size={20} />Обговорити проєкт
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="projects__more">
+        <FutureLink note="Розділ у розробці" class="future future--line">Весь каталог проєктів</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 4. Що будуємо -->
+  <Section id="services" class="services section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Будинок під ключ або окремий етап</h2>
+      </div>
+      <div class="svc" data-tabs>
+        {services.map((s, i) => (
+          <div class:list={["svc__item", { "is-active": i === 0 }]}>
+            <h3 class="svc__heading">
+              <button class="svc__btn" type="button" id={`svc-btn-${s.id}`} aria-expanded={i === 0 ? "true" : "false"} aria-controls={`svc-panel-${s.id}`}>
+                <span>{s.title}</span><Icon name="plus" class="svc__icon" />
+              </button>
+            </h3>
+            <div class="svc__panel" id={`svc-panel-${s.id}`} role="region" aria-labelledby={`svc-btn-${s.id}`}>
+              <p class="svc__text">{s.text}</p>
+              <ul class="svc__list">
+                {s.list.map((l) => <li>{l}</li>)}
+              </ul>
+              <div class="svc__actions">
+                <a class="btn btn--primary" href={`tel:${contacts.phone}`}><Icon name="phone" size={20} />Отримати безкоштовний кошторис</a>
+                <FutureLink note="Розділ у розробці" class="future future--line">{s.future}: докладніше</FutureLink>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- 5. Договір і люди -->
+  <Section id="terms" class="terms section">
+    <div class="container terms__grid">
+      <div class="terms__main">
+        <h2>Ціна фіксується до початку робіт</h2>
+        <ol class="terms__list" role="list">
+          {terms.map((t, i) => (
+            <li><span class="terms__num">п.&nbsp;{i + 1}</span><span class="terms__text">{t}</span></li>
+          ))}
+        </ol>
+        <p class="terms__guarantee">Гарантія — за договором.</p>
+      </div>
+      <aside class="terms__people" aria-labelledby="team-title">
+        <h3 id="team-title">Хто відповідає</h3>
+        <p class="terms__founder"><span class="terms__role">Засновник і власник</span>Салмін Олег Олександрович</p>
+        <p class="terms__role">Команда</p>
+        <ul class="terms__team" role="list">
+          <li>менеджери з продажу</li>
+          <li>керівники проєктів</li>
+          <li>виконроби</li>
+          <li>архітектори</li>
+          <li>інженер-конструктор</li>
+        </ul>
+        <FutureLink note="Розділ у розробці" class="future future--dark">Про компанію</FutureLink>
+      </aside>
+    </div>
+  </Section>
+
+  <!-- 6. Від чого залежить кошторис -->
+  <Section id="price" class="price section">
+    <div class="container">
+      <h2>Від чого залежить кошторис</h2>
+      <p class="formula" aria-label="Площа, матеріал стін, поверховість і тип даху визначають кошторис">
+        <span class="formula__term">Площа</span><span class="formula__op" aria-hidden="true">×</span>
+        <span class="formula__term">матеріал стін</span><span class="formula__op" aria-hidden="true">×</span>
+        <span class="formula__term">поверховість</span><span class="formula__op" aria-hidden="true">×</span>
+        <span class="formula__term">тип даху</span><span class="formula__op" aria-hidden="true">=</span>
+        <span class="formula__term formula__result">кошторис</span>
+      </p>
+      <div class="price__foot">
+        <p class="price__note">Точна сума — після кошторису. Кошторис безкоштовний.</p>
+        <div class="price__actions">
+          <a class="btn btn--primary" href={`tel:${contacts.phone}`}><Icon name="phone" size={20} />Отримати безкоштовний кошторис</a>
+          <a class="btn btn--secondary" href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" size={20} />Написати в Telegram</a>
+          <FutureLink note="Розділ у розробці" class="future future--line">Калькулятор вартості</FutureLink>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 7. Контакти -->
+  <Section id="contacts" class="contacts section" rec="R-110">
+    <div class="container">
+      <div class="section-head">
+        <h2>Ходосівка, <span class="nowrap">{contacts.hoursShort}</span></h2>
+        <p class="section-head__text">{contacts.hoursLong}. Безкоштовний кошторис — за телефоном або в Telegram.</p>
+      </div>
+      <ul class="channels" role="list">
+        <li><a class="channel channel--primary" href={`tel:${contacts.phone}`}><Icon name="phone" size={26} /><span class="channel__label">Подзвонити</span><span class="channel__value">{contacts.phoneText}</span></a></li>
+        <li><a class="channel" href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" size={26} /><span class="channel__label">Telegram</span><span class="channel__value">{contacts.telegramHandle}</span></a></li>
+        <li><a class="channel" href={`mailto:${contacts.email}`}><Icon name="mail" size={26} /><span class="channel__label">Email</span><span class="channel__value">{contacts.email}</span></a></li>
+      </ul>
+      <address class="contacts__address">
+        <Icon name="pin" size={22} />
+        <span>{contacts.address}</span>
+        <a href={contacts.map} target="_blank" rel="noopener">Відкрити на карті</a>
+      </address>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>
+
+<script>
+  // Services switcher: tabs-like panel on wide screens, accordion on narrow ones. Without JS all panels are visible.
+  const root = document.querySelector<HTMLElement>("[data-tabs]");
+  if (root) {
+    root.classList.add("is-enhanced");
+    const items = Array.from(root.querySelectorAll<HTMLElement>(".svc__item"));
+    const wide = window.matchMedia("(min-width: 900px)");
+    const setActive = (target: HTMLElement | null) => {
+      items.forEach((it) => {
+        const on = it === target;
+        it.classList.toggle("is-active", on);
+        it.querySelector("button")?.setAttribute("aria-expanded", String(on));
+      });
+    };
+    items.forEach((it) => {
+      it.querySelector("button")?.addEventListener("click", () => {
+        const isOn = it.classList.contains("is-active");
+        setActive(isOn && !wide.matches ? null : it);
+      });
+    });
+    wide.addEventListener("change", () => {
+      if (wide.matches && !items.some((i) => i.classList.contains("is-active"))) setActive(items[0] ?? null);
+    });
+  }
+
+  // Header line after scroll, mobile bar after the first screen, close the menu after an anchor tap.
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const hero = document.getElementById("top");
+  const bar = document.querySelector<HTMLElement>("[data-mobilebar]");
+  const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  if (hero && bar && "IntersectionObserver" in window) {
+    const actions = hero.querySelector(".hero__actions");
+    new IntersectionObserver(([e]) => {
+      bar.classList.toggle("is-shown", !e.isIntersecting && e.boundingClientRect.top < 0);
+    }).observe(actions ?? hero);
+  } else {
+    bar?.classList.add("is-shown");
+  }
+  const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
+  menu?.querySelectorAll("a[href^='#']").forEach((a) => a.addEventListener("click", () => { menu.open = false; }));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu?.open) { menu.open = false; menu.querySelector("summary")?.focus(); }
+  });
+
+  // Footer groups: open on wide screens, collapsed on phones (open without JS).
+  if (window.matchMedia("(max-width: 699px)").matches) {
+    document.querySelectorAll<HTMLDetailsElement>("[data-footgroup]").forEach((d) => { d.open = false; });
+  }
+</script>
